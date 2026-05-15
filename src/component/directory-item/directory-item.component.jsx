@@ -1,15 +1,18 @@
-import './category-item.styles.scss';
-const Categoryitem = ({category}) => {
+import './directory-item.styles.scss';
+
+
+
+const Directoryitem = ({category}) => {
 const { imageUrl, title } = category;
     return (
-    <div className="category-container">
+    <div className="directory-item-container">
          <div className="background-image" style={{
           backgroundImage:`url(${imageUrl})`
          }}
           
             
           />
-         <div className="category-body-container">
+         <div className="body">
             <h2>{title}</h2>
             <p>shop Now</p>
          </div>
@@ -17,4 +20,4 @@ const { imageUrl, title } = category;
        </div>
 )
 }
-export default Categoryitem;
+export default Directoryitem;

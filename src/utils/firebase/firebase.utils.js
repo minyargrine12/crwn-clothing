@@ -11,7 +11,15 @@ onAuthStateChanged
 
 } from "firebase/auth";
 import {
-  getFirestore, doc, getDoc, setDoc } from "firebase/firestore";
+  getFirestore,
+   doc,
+    getDoc,
+     setDoc,
+      collection,
+      writeBatch,
+      query,
+      getDocs
+     } from "firebase/firestore";
 
 const firebaseConfig = {
     apiKey: "AIzaSyCV9-LE3_2-nWl2duKB8gK1ZrEL7BkB9qg",
@@ -36,6 +44,38 @@ prompt: "select_account",
      signInWithRedirect(auth, googleprovider);
 
   export const db = getFirestore();
+
+  export const addCollectionAndDocuments = async (collectionkey, objectsToAdd, field) => {
+   const collectionRef = collection(db, collectionkey);
+   const batch = writeBatch(db);
+
+objectsToAdd.forEach((Object) => {
+  const docRef = doc(collectionRef, Object.title.toLowerCase());
+  batch.set(docRef, Object);
+
+});
+await batch.commit();
+console.log('done');
+
+  }; 
+
+  export const getCategoriesAndDocuments = async () => {
+    const collectionRef = collection(db, 'categories'); 
+    const q= query(collectionRef);
+
+
+    const querySnapshot = await getDocs(q);
+    const categoryMap = querySnapshot.docs.reduce((acc, docSnapshot) => {
+      const { title, items } = docSnapshot.data();
+      acc[title.toLowerCase()] = items;
+      return acc;
+    }, {});
+
+    return categoryMap;
+
+  };
+
+
 
   export const createUserDocumentFormAuth = async (
     userAuth, 
